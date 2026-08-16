@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+>
+
+<title>Fruit Bomb</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html,
+body {
+
+    margin: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            #292943,
+            #09090f
+        );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+}
+
+button {
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+}
+
+
+/* =========================
+   DEVICE SELECT
+========================= */
+
+#deviceSelect {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            circle,
+            #30304d,
+            #08080d
+        );
+
+}
+
+.deviceTitle {
+
+    font-size: clamp(
+        40px,
+        8vw,
+        75px
+    );
+
+    font-weight: 900;
+
+    margin-bottom: 10px;
+
+    text-align: center;
+
+}
+
+.deviceSubtitle {
+
+    opacity: .6;
+
+    margin-bottom: 40px;
+
+    text-align: center;
+
+}
+
+.deviceButtons {
+
+    display: flex;
+
+    gap: 25px;
+
+}
+
+.deviceButton {
+
+    width: 210px;
+
+    height: 170px;
+
+    border-radius: 25px;
+
+    border: 3px solid #44445c;
+
+    background: #181824;
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    transition: .2s;
+
+}
+
+.deviceButton:hover {
+
+    transform: scale(1.05);
+
+    border-color: #8888ff;
+
+    background: #25253a;
+
+}
+
+.deviceIcon {
+
+    display: block;
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* =========================
+   ROTATE MESSAGE
+========================= */
+
+#rotateMessage {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background: #08080d;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    text-align: center;
+
+}
+
+.rotateIcon {
+
+    font-size: 80px;
+
+    animation: rotatePhone 2s infinite;
+
+}
+
+@keyframes rotatePhone {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+
+/* =========================
+   LOBBY
+========================= */
+
+#lobby {
+
+    min-height: 100vh;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    padding: 30px;
+
+    overflow-y: auto;
+
+}
+
+.logo {
+
+    font-size: 55px;
+
+    font-weight: 900;
+
+}
+
+.subtitle {
+
+    opacity: .6;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+
+}
+
+.panel {
+
+    width: 900px;
+
+    max-width: 95vw;
+
+    background: #171720;
+
+    border: 2px solid #343444;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+}
+
+.columns {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 25px;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin: 5px 0 15px;
+
+    border-radius: 8px;
+
+    border: 2px solid #333;
+
+    background: #0d0d13;
+
+    color: white;
+
+}
+
+label {
+
+    font-size: 12px;
+
+    opacity: .6;
+
+}
+
+.choices {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    max-height: 170px;
+
+    overflow-y: auto;
+
+}
+
+.choice {
+
+    border: 1px solid #3c3c4d;
+
+    background: #252531;
+
+    color: white;
+
+    border-radius: 8px;
+
+    padding: 8px;
+
+}
+
+.choice.selected {
+
+    background: #4b4ba0;
+
+    border-color: #9999ff;
+
+}
+
+.main {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 14px;
+
+    background: #6366f1;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+
+}
+
+.main:disabled {
+
+    opacity: .35;
+
+}
+
+.playerLobby {
+
+    background: #101018;
+
+    padding: 10px;
+
+    margin: 5px 0;
+
+    border-radius: 8px;
+
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+#game {
+
+    display: none;
+
+    width: 100vw;
+
+    height: 100vh;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+#arena {
+
+    position: relative;
+
+    width: 1000px;
+
+    height: 600px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            #292936 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #292936 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    border: 8px solid #050509;
+
+}
+
+.wall {
+
+    position: absolute;
+
+    background: #171720;
+
+    border: 3px solid #08080c;
+
+}
+
+.w1 {
+
+    left: 300px;
+    top: 130px;
+    width: 400px;
+    height: 35px;
+
+}
+
+.w2 {
+
+    left: 120px;
+    top: 380px;
+    width: 300px;
+    height: 35px;
+
+}
+
+.w3 {
+
+    left: 180px;
+    top: 200px;
+    width: 35px;
+    height: 180px;
+
+}
+
+.w4 {
+
+    left: 780px;
+    top: 170px;
+    width: 35px;
+    height: 250px;
+
+}
+
+.w5 {
+
+    left: 460px;
+    top: 260px;
+    width: 80px;
+    height: 80px;
+
+}
+
+
+/* =========================
+   PLAYERS
+========================= */
+
+.player {
+
+    position: absolute;
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 30px;
+
+    z-index: 10;
+
+    transition:
+        left .035s linear,
+        top .035s linear;
+
+}
+
+.playerName {
+
+    position: absolute;
+
+    top: -18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    white-space: nowrap;
+
+    font-size: 11px;
+
+    text-shadow:
+        2px 2px 4px black;
+
+}
+
+.dead {
+
+    opacity: .2;
+
+    filter: grayscale(1);
+
+}
+
+.invisible {
+
+    opacity: .08;
+
+}
+
+
+/* =========================
+   BOMB
+========================= */
+
+#bomb {
+
+    position: absolute;
+
+    width: 25px;
+
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #050505;
+
+    border: 3px solid white;
+
+    box-shadow:
+        0 0 15px white;
+
+    z-index: 30;
+
+    display: none;
+
+}
+
+
+/* =========================
+   HUD
+========================= */
+
+#hud {
+
+    position: fixed;
+
+    top: 20px;
+
+    left: 20px;
+
+    z-index: 100;
+
+}
+
+#timer {
+
+    font-size: 55px;
+
+    font-weight: 900;
+
+}
+
+#roundText {
+
+    opacity: .7;
+
+}
+
+#side {
+
+    position: fixed;
+
+    top: 20px;
+
+    right: 20px;
+
+    width: 220px;
+
+    background: #111119e8;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    z-index: 100;
+
+}
+
+.score {
+
+    padding: 5px;
+
+}
+
+#ability {
+
+    position: fixed;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    background: #111119e8;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    z-index: 100;
+
+}
+
+
+/* =========================
+   MOBILE CONTROLS
+========================= */
+
+#mobileControls {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    pointer-events: none;
+
+}
+
+#joystick {
+
+    position: absolute;
+
+    left: 35px;
+
+    bottom: 35px;
+
+    width: 150px;
+
+    height: 150px;
+
+    border-radius: 50%;
+
+    background: #ffffff18;
+
+    border: 3px solid #ffffff30;
+
+    pointer-events: auto;
+
+    touch-action: none;
+
+}
+
+#joystickKnob {
+
+    position: absolute;
+
+    width: 65px;
+
+    height: 65px;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #ffffff45;
+
+    border: 3px solid #ffffff80;
+
+}
+
+#abilityButton {
+
+    position: absolute;
+
+    right: 40px;
+
+    bottom: 50px;
+
+    width: 110px;
+
+    height: 110px;
+
+    border-radius: 50%;
+
+    border: 4px solid #ffffff70;
+
+    background: #6366f1cc;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    pointer-events: auto;
+
+    touch-action: none;
+
+}
+
+#abilityButton:active {
+
+    transform: scale(.9);
+
+    background: #8587ff;
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #000b;
+
+    z-index: 500;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+}
+
+.big {
+
+    font-size: 65px;
+
+    font-weight: 900;
+
+}
+
+.results {
+
+    background: #171720;
+
+    border: 2px solid #444;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    width: 800px;
+
+    max-width: 90vw;
+
+}
+
+.result {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1fr 1fr;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #333;
+
+}
+
+.award {
+
+    margin-top: 10px;
+
+    background: #101018;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+}
+
+
+/* =========================
+   MOBILE LAYOUT
+========================= */
+
+@media (
+    max-width: 800px
+) {
+
+    .deviceButtons {
+
+        flex-direction: column;
+
+    }
+
+    .deviceButton {
+
+        width: 190px;
+
+        height: 130px;
+
+    }
+
+    .deviceIcon {
+
+        font-size: 45px;
+
+    }
+
+    .logo {
+
+        font-size: 35px;
+
+    }
+
+    .columns {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .panel {
+
+        padding: 15px;
+
+    }
+
+}
+
+
+/* Only show rotation warning
+   while mobile is portrait */
+
+@media (
+    orientation: portrait
+) {
+
+    body.mobileMode #rotateMessage {
+
+        display: flex;
+
+    }
+
+    body.mobileMode #lobby {
+
+        display: none !important;
+
+    }
+
+    body.mobileMode #game {
+
+        display: none !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =================================
+     DEVICE SELECT
+================================= -->
+
+<div id="deviceSelect">
+
+    <div class="deviceTitle">
+
+        🍓 FRUIT BOMB 💣
+
+    </div>
+
+    <div class="deviceSubtitle">
+
+        How are you playing?
+
+    </div>
+
+
+    <div class="deviceButtons">
+
+        <button
+            class="deviceButton"
+            id="pcButton"
+        >
+
+            <span class="deviceIcon">
+                🖥️
+            </span>
+
+            PC
+
+        </button>
+
+
+        <button
+            class="deviceButton"
+            id="mobileButton"
+        >
+
+            <span class="deviceIcon">
+                📱
+            </span>
+
+            MOBILE
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     ROTATION WARNING
+================================= -->
+
+<div id="rotateMessage">
+
+    <div class="rotateIcon">
+        📱
+    </div>
+
+    <h1>
+        Rotate your phone
+    </h1>
+
+    <p>
+        Turn your phone sideways
+        to play.
+    </p>
+
+</div>
+
+
+<!-- =================================
+     LOBBY
+================================= -->
+
+<div id="lobby">
+
+    <div class="logo">
+        🍓 FRUIT BOMB 💣
+    </div>
+
+    <div class="subtitle">
+        Don't be holding the bomb when
+        the timer hits zero.
+    </div>
+
+
+    <div class="panel">
+
+        <div class="columns">
+
+
+            <div>
+
+                <label>
+                    YOUR NAME
+                </label>
+
+                <input
+                    id="name"
+                    placeholder="Your name"
+                    maxlength="16"
+                >
+
+
+                <h3>
+                    🍉 CHOOSE FRUIT
+                </h3>
+
+                <div
+                    id="fruits"
+                    class="choices"
+                ></div>
+
+
+                <h3>
+                    ⚡ CHOOSE ABILITY
+                </h3>
+
+                <div
+                    id="abilities"
+                    class="choices"
+                ></div>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    ⚙️ HOST SETTINGS
+                </h3>
+
+
+                <label>
+                    ROUNDS
+                </label>
+
+                <input
+                    id="rounds"
+                    type="number"
+                    min="1"
+                    max="20"
+                    value="5"
+                >
+
+
+                <label>
+                    BOMB TIMER
+                </label>
+
+                <input
+                    id="bombTime"
+                    type="number"
+                    min="3"
+                    max="30"
+                    value="10"
+                >
+
+
+                <button
+                    id="apply"
+                    class="main"
+                >
+                    APPLY SETTINGS
+                </button>
+
+
+                <h3>
+                    👥 PLAYERS
+                </h3>
+
+                <div
+                    id="players"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="start"
+            class="main"
+            disabled
+        >
+            ▶ START GAME
+        </button>
+
+
+        <div
+            id="status"
+            style="
+                text-align:center;
+                opacity:.6;
+                margin-top:10px;
+            "
+        >
+            Connecting...
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     GAME
+================================= -->
+
+<div id="game">
+
+    <div id="arena">
+
+        <div class="wall w1"></div>
+
+        <div class="wall w2"></div>
+
+        <div class="wall w3"></div>
+
+        <div class="wall w4"></div>
+
+        <div class="wall w5"></div>
+
+        <div id="bomb"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     HUD
+================================= -->
+
+<div id="hud">
+
+    <div id="timer">
+        --
+    </div>
+
+    <div id="roundText">
+        Round --
+    </div>
+
+    <div id="controlsText">
+        WASD / ARROWS
+    </div>
+
+</div>
+
+
+<div id="side">
+
+    <b>
+        👥 PLAYERS
+    </b>
+
+    <div id="score"></div>
+
+</div>
+
+
+<div id="ability">
+
+    <b id="abilityName">
+        ⚡ Sprint
+    </b>
+
+    <br>
+
+    <small id="abilityHelp">
+        SPACE = USE ABILITY
+    </small>
+
+</div>
+
+
+<!-- =================================
+     MOBILE CONTROLS
+================================= -->
+
+<div id="mobileControls">
+
+    <div id="joystick">
+
+        <div id="joystickKnob"></div>
+
+    </div>
+
+
+    <button id="abilityButton">
+
+        ⚡
+        <br>
+        ABILITY
+
+    </button>
+
+</div>
+
+
+<!-- =================================
+     MESSAGE
+================================= -->
+
+<div id="message"></div>
+
+
+<script>
+
+
+/* =================================
+   DEVICE MODE
+================================= */
+
+let deviceMode = null;
+
+
+const deviceSelect =
+    document.getElementById(
+        "deviceSelect"
+    );
+
+
+const pcButton =
+    document.getElementById(
+        "pcButton"
+    );
+
+
+const mobileButton =
+    document.getElementById(
+        "mobileButton"
+    );
+
+
+async function chooseDevice(
+    mode
+) {
+
+    deviceMode = mode;
+
+
+    deviceSelect.style.display =
+        "none";
+
+
+    if (
+        mode === "mobile"
+    ) {
+
+        document.body.classList.add(
+            "mobileMode"
+        );
+
+
+        /*
+         * Try fullscreen.
+         * Phones normally require
+         * this to happen after a tap,
+         * which this function does.
+         */
+
+        try {
+
+            if (
+                document.documentElement
+                    .requestFullscreen
+            ) {
+
+                await document
+                    .documentElement
+                    .requestFullscreen();
+
+            }
+
+        } catch (error) {
+
+            console.log(
+                "Fullscreen unavailable"
+            );
+
+        }
+
+
+        /*
+         * Try to lock landscape.
+         */
+
+        try {
+
+            if (
+                screen.orientation &&
+                screen.orientation.lock
+            ) {
+
+                await screen.orientation.lock(
+                    "landscape"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.log(
+                "Landscape lock unavailable"
+            );
+
+        }
+
+
+        document
+            .getElementById(
+                "controlsText"
+            )
+            .textContent =
+            "🎮 TOUCH CONTROLS";
+
+
+        document
+            .getElementById(
+                "abilityHelp"
+            )
+            .textContent =
+            "TAP THE ABILITY BUTTON";
+
+
+        document
+            .getElementById(
+                "mobileControls"
+            )
+            .style.display =
+            "block";
+
+    }
+
+    else {
+
+        document.body.classList.remove(
+            "mobileMode"
+        );
+
+
+        document
+            .getElementById(
+                "mobileControls"
+            )
+            .style.display =
+            "none";
+
+    }
+
+
+    document
+        .getElementById(
+            "lobby"
+        )
+        .style.display =
+        "flex";
+
+
+    connectToServer();
+
+}
+
+
+pcButton.onclick = () => {
+
+    chooseDevice(
+        "pc"
+    );
+
+};
+
+
+mobileButton.onclick = () => {
+
+    chooseDevice(
+        "mobile"
+    );
+
+};
+
+
+/* =================================
+   WEBSOCKET
+================================= */
+
+let socket = null;
+
+let connected = false;
+
+let myId = null;
+
+let hostId = null;
+
+let gameStarted = false;
+
+let bombHolder = null;
+
+let abilityUsed = false;
+
+
+const players = {};
+
+const playerInfo = {};
+
+
+let chosenFruit =
+    "apple";
+
+let chosenAbility =
+    "sprint";
+
+
+const fruits = {
+
+    apple: ["🍎", "Apple"],
+
+    banana: ["🍌", "Banana"],
+
+    watermelon: ["🍉", "Watermelon"],
+
+    strawberry: ["🍓", "Strawberry"],
+
+    orange: ["🍊", "Orange"],
+
+    pineapple: ["🍍", "Pineapple"],
+
+    kiwi: ["🥝", "Kiwi"],
+
+    grape: ["🍇", "Grape"],
+
+    coconut: ["🥥", "Coconut"],
+
+    peach: ["🍑", "Peach"],
+
+    cherry: ["🍒", "Cherry"],
+
+    mango: ["🥭", "Mango"]
+
+};
+
+
+const abilities = {
+
+    sprint: ["⚡", "Sprint"],
+
+    invisibility: ["👻", "Invisibility"],
+
+    invert: ["🔄", "Invert"],
+
+    freeze: ["🧊", "Freeze"],
+
+    shield: ["🛡️", "Shield"],
+
+    dash: ["💨", "Dash"],
+
+    teleport: ["🌀", "Teleport"],
+
+    magnet: ["🧲", "Magnet"],
+
+    swap: ["🪄", "Swap"],
+
+    wall: ["🧱", "Wall"],
+
+    secondChance: ["🍀", "Second Chance"]
+
+};
+
+
+function connectToServer() {
+
+    socket =
+        new WebSocket(
+            `ws://${location.host}`
+        );
+
+
+    socket.onopen = () => {
+
+        connected = true;
+
+
+        document
+            .getElementById(
+                "status"
+            )
+            .textContent =
+            "Connected!";
+
+    };
+
+
+    socket.onclose = () => {
+
+        connected = false;
+
+
+        document
+            .getElementById(
+                "status"
+            )
+            .textContent =
+            "Disconnected.";
+
+    };
+
+
+    socket.onerror = () => {
+
+        document
+            .getElementById(
+                "status"
+            )
+            .textContent =
+            "Connection error.";
+
+    };
+
+
+    socket.onmessage =
+        handleMessage;
+
+}
+
+
+function send(
+    type,
+    data = {}
+) {
+
+    if (
+        socket &&
+        socket.readyState ===
+        WebSocket.OPEN
+    ) {
+
+        socket.send(
+            JSON.stringify({
+                type,
+                ...data
+            })
+        );
+
+    }
+
+}
+
+
+/* =================================
+   LOBBY
+================================= */
+
+function buildChoices() {
+
+    const fruitBox =
+        document.getElementById(
+            "fruits"
+        );
+
+
+    fruitBox.innerHTML = "";
+
+
+    Object.keys(fruits)
+        .forEach(id => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "choice";
+
+
+            if (
+                id === chosenFruit
+            ) {
+
+                button.classList.add(
+                    "selected"
+                );
+
+            }
+
+
+            button.textContent =
+                fruits[id][0] +
+                " " +
+                fruits[id][1];
+
+
+            button.onclick = () => {
+
+                chosenFruit =
+                    id;
+
+
+                send(
+                    "set_fruit",
+                    {
+                        fruit: id
+                    }
+                );
+
+
+                buildChoices();
+
+            };
+
+
+            fruitBox.appendChild(
+                button
+            );
+
+        });
+
+
+    const abilityBox =
+        document.getElementById(
+            "abilities"
+        );
+
+
+    abilityBox.innerHTML = "";
+
+
+    Object.keys(abilities)
+        .forEach(id => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "choice";
+
+
+            if (
+                id === chosenAbility
+            ) {
+
+                button.classList.add(
+                    "selected"
+                );
+
+            }
+
+
+            button.textContent =
+                abilities[id][0] +
+                " " +
+                abilities[id][1];
+
+
+            button.onclick = () => {
+
+                chosenAbility =
+                    id;
+
+
+                send(
+                    "set_ability",
+                    {
+                        ability: id
+                    }
+                );
+
+
+                document
+                    .getElementById(
+                        "abilityName"
+                    )
+                    .textContent =
+                    abilities[id][0] +
+                    " " +
+                    abilities[id][1];
+
+
+                document
+                    .getElementById(
+                        "abilityButton"
+                    )
+                    .textContent =
+                    abilities[id][0];
+
+
+                buildChoices();
+
+            };
+
+
+            abilityBox.appendChild(
+                button
+            );
+
+        });
+
+}
+
+
+buildChoices();
+
+
+document
+    .getElementById("name")
+    .addEventListener(
+        "input",
+        event => {
+
+            send(
+                "set_name",
+                {
+                    name:
+                        event.target.value
+                }
+            );
+
+        }
+    );
+
+
+document
+    .getElementById("apply")
+    .onclick = () => {
+
+        send(
+            "settings",
+            {
+
+                rounds:
+                    Number(
+                        document
+                            .getElementById(
+                                "rounds"
+                            )
+                            .value
+                    ),
+
+                bombTime:
+                    Number(
+                        document
+                            .getElementById(
+                                "bombTime"
+                            )
+                            .value
+                    )
+
+            }
+        );
+
+    };
+
+
+document
+    .getElementById("start")
+    .onclick = () => {
+
+        send(
+            "start_game"
+        );
+
+    };
+
+
+/* =================================
+   SERVER MESSAGES
+================================= */
+
+function handleMessage(event) {
+
+    const data =
+        JSON.parse(event.data);
+
+
+    if (
+        data.type ===
+        "welcome"
+    ) {
+
+        myId =
+            data.playerId;
+
+        hostId =
+            data.hostId;
+
+    }
+
+
+    if (
+        data.type ===
+        "lobby"
+    ) {
+
+        hostId =
+            data.hostId;
+
+
+        data.players.forEach(
+            p => {
+
+                playerInfo[p.id] =
+                    p;
+
+            }
+        );
+
+
+        renderLobby(
+            data.players,
+            data.settings
+        );
+
+    }
+
+
+    if (
+        data.type ===
+        "round_start"
+    ) {
+
+        gameStarted = true;
+
+        document
+            .getElementById(
+                "lobby"
+            )
+            .style.display =
+            "none";
+
+
+        document
+            .getElementById(
+                "game"
+            )
+            .style.display =
+            "flex";
+
+
+        document
+            .getElementById(
+                "timer"
+            )
+            .textContent =
+            data.bombTime.toFixed(1);
+
+
+        document
+            .getElementById(
+                "roundText"
+            )
+            .textContent =
+            `Round ${data.round} / ${data.totalRounds}`;
+
+
+        bombHolder =
+            data.bombHolder;
+
+
+        abilityUsed = false;
+
+
+        Object.keys(playerInfo)
+            .forEach(id => {
+
+                if (
+                    !players[id]
+                ) {
+
+                    createPlayer(
+                        Number(id)
+                    );
+
+                }
+
+            });
+
+
+        hideMessage();
+
+        updateBomb();
+
+    }
+
+
+    if (
+        data.type ===
+        "positions"
+    ) {
+
+        bombHolder =
+            data.bombHolder;
+
+
+        data.players.forEach(
+            updatePlayer
+        );
+
+
+        updateBomb();
+
+    }
+
+
+    if (
+        data.type ===
+        "bomb_timer"
+    ) {
+
+        document
+            .getElementById(
+                "timer"
+            )
+            .textContent =
+            data.time.toFixed(1);
+
+    }
+
+
+    if (
+        data.type ===
+        "bomb_transfer"
+    ) {
+
+        bombHolder =
+            data.bombHolder;
+
+
+        updateBomb();
+
+    }
+
+
+    if (
+        data.type ===
+        "explosion"
+    ) {
+
+        showMessage(
+            "💥 BOOM!",
+            1400
+        );
+
+    }
+
+
+    if (
+        data.type ===
+        "saved"
+    ) {
+
+        showMessage(
+            "🛡️ SAVED!",
+            1000
+        );
+
+    }
+
+
+    if (
+        data.type ===
+        "ability_used"
+    ) {
+
+        if (
+            data.playerId ===
+            myId
+        ) {
+
+            abilityUsed = true;
+
+        }
+
+    }
+
+
+    if (
+        data.type ===
+        "game_over"
+    ) {
+
+        showResults(
+            data
+        );
+
+    }
+
+
+    if (
+        data.type ===
+        "error"
+    ) {
+
+        document
+            .getElementById(
+                "status"
+            )
+            .textContent =
+            data.message;
+
+    }
+
+}
+
+
+/* =================================
+   LOBBY RENDER
+================================= */
+
+function renderLobby(
+    list,
+    settings
+) {
+
+    document
+        .getElementById(
+            "rounds"
+        )
+        .value =
+        settings.rounds;
+
+
+    document
+        .getElementById(
+            "bombTime"
+        )
+        .value =
+        settings.bombTime;
+
+
+    document
+        .getElementById(
+            "apply"
+        )
+        .disabled =
+        myId !== hostId;
+
+
+    document
+        .getElementById(
+            "start"
+        )
+        .disabled =
+        myId !== hostId ||
+        list.length < 2;
+
+
+    document
+        .getElementById(
+            "status"
+        )
+        .textContent =
+
+        myId === hostId
+
+        ? list.length < 2
+            ? "Need at least 2 players."
+            : "👑 You are the host!"
+
+        : "Waiting for host...";
+
+
+    const box =
+        document.getElementById(
+            "players"
+        );
+
+
+    box.innerHTML = "";
+
+
+    list.forEach(p => {
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+
+        div.className =
+            "playerLobby";
+
+
+        div.textContent =
+
+            fruits[p.fruit][0] +
+
+            " " +
+
+            p.name +
+
+            (
+                p.id === hostId
+                    ? " 👑"
+                    : ""
+            );
+
+
+        box.appendChild(
+            div
+        );
+
+    });
+
+}
+
+
+/* =================================
+   PLAYER
+================================= */
+
+function createPlayer(id) {
+
+    if (
+        players[id]
+    ) {
+
+        return;
+
+    }
+
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "player";
+
+
+    const name =
+        document.createElement(
+            "div"
+        );
+
+
+    name.className =
+        "playerName";
+
+
+    element.appendChild(
+        name
+    );
+
+
+    document
+        .getElementById(
+            "arena"
+        )
+        .appendChild(
+            element
+        );
+
+
+    players[id] = {
+
+        id,
+
+        element,
+
+        nameElement: name,
+
+        name:
+            "Player " + id,
+
+        fruit:
+            "apple",
+
+        x: 50,
+
+        y: 50
+
+    };
+
+}
+
+
+function updatePlayer(data) {
+
+    if (
+        !players[data.id]
+    ) {
+
+        createPlayer(
+            data.id
+        );
+
+    }
+
+
+    const p =
+        players[data.id];
+
+
+    const info =
+        playerInfo[data.id];
+
+
+    if (info) {
+
+        p.name =
+            info.name;
+
+        p.fruit =
+            info.fruit;
+
+    }
+
+
+    p.x =
+        data.x;
+
+    p.y =
+        data.y;
+
+
+    p.element.style.left =
+        p.x + "px";
+
+
+    p.element.style.top =
+        p.y + "px";
+
+
+    p.element.textContent =
+
+        fruits[p.fruit]
+            ? fruits[p.fruit][0]
+            : "🍎";
+
+
+    p.nameElement =
+        document.createElement(
+            "div"
+        );
+
+
+    p.nameElement.className =
+        "playerName";
+
+
+    p.nameElement.textContent =
+        p.name;
+
+
+    p.element.appendChild(
+        p.nameElement
+    );
+
+
+    p.element.classList.toggle(
+        "dead",
+        !data.alive
+    );
+
+
+    p.element.classList.toggle(
+        "invisible",
+        data.invisible &&
+        data.id !== myId
+    );
+
+
+    updateScore();
+
+}
+
+
+/* =================================
+   BOMB
+================================= */
+
+function updateBomb() {
+
+    const bomb =
+        document.getElementById(
+            "bomb"
+        );
+
+
+    const p =
+        players[bombHolder];
+
+
+    if (
+        !p ||
+        !p.element
+    ) {
+
+        bomb.style.display =
+            "none";
+
+        return;
+
+    }
+
+
+    bomb.style.display =
+        "block";
+
+
+    bomb.style.left =
+        (
+            p.x + 7
+        ) + "px";
+
+
+    bomb.style.top =
+        (
+            p.y - 13
+        ) + "px";
+
+
+    updateScore();
+
+}
+
+
+/* =================================
+   SCORE
+================================= */
+
+function updateScore() {
+
+    const box =
+        document.getElementById(
+            "score"
+        );
+
+
+    box.innerHTML = "";
+
+
+    Object.values(players)
+        .forEach(p => {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+
+            div.className =
+                "score";
+
+
+            div.textContent =
+
+                (
+                    fruits[p.fruit]
+                        ? fruits[p.fruit][0]
+                        : "🍎"
+                )
+
+                + " "
+
+                + p.name;
+
+
+            if (
+                p.id === bombHolder
+            ) {
+
+                div.textContent +=
+                    " 💣";
+
+            }
+
+
+            box.appendChild(
+                div
+            );
+
+        });
+
+}
+
+
+/* =================================
+   MESSAGE
+================================= */
+
+function showMessage(
+    text,
+    duration
+) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.style.display =
+        "flex";
+
+
+    box.innerHTML =
+        `<div class="big">${text}</div>`;
+
+
+    if (duration) {
+
+        setTimeout(
+            hideMessage,
+            duration
+        );
+
+    }
+
+}
+
+
+function hideMessage() {
+
+    document
+        .getElementById(
+            "message"
+        )
+        .style.display =
+        "none";
+
+}
+
+
+/* =================================
+   RESULTS
+================================= */
+
+function showResults(data) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.style.display =
+        "flex";
+
+
+    const results =
+        data.results;
+
+
+    const winner =
+        results[0];
+
+
+    let html = `
+
+        <div class="results">
+
+        <div class="big">
+            🏆 GAME OVER
+        </div>
+
+        <h2>
+            ${
+                fruits[
+                    winner.fruit
+                ][0]
+            }
+
+            ${winner.name}
+
+            WINS!
+        </h2>
+
+        <div class="result">
+
+            <b>PLAYER</b>
+            <b>WINS</b>
+            <b>DEATHS</b>
+            <b>BOMB</b>
+            <b>ABILITIES</b>
+
+        </div>
+
+    `;
+
+
+    results.forEach(p => {
+
+        html += `
+
+            <div class="result">
+
+                <span>
+                    ${
+                        fruits[
+                            p.fruit
+                        ][0]
+                    }
+
+                    ${p.name}
+                </span>
+
+                <span>
+                    ${p.wins}
+                </span>
+
+                <span>
+                    ${p.deaths}
+                </span>
+
+                <span>
+                    ${p.bombTime.toFixed(1)}s
+                </span>
+
+                <span>
+                    ${p.abilities}
+                </span>
+
+            </div>
+
+        `;
+
+    });
+
+
+    const longest =
+        [...results].sort(
+            (a, b) =>
+                b.longest -
+                a.longest
+        )[0];
+
+
+    const deaths =
+        [...results].sort(
+            (a, b) =>
+                b.deaths -
+                a.deaths
+        )[0];
+
+
+    const bomb =
+        [...results].sort(
+            (a, b) =>
+                b.bombTime -
+                a.bombTime
+        )[0];
+
+
+    html += `
+
+        <div class="award">
+            ⏱️ Longest survivor:
+            <b>${longest.name}</b>
+        </div>
+
+        <div class="award">
+            💀 Most deaths:
+            <b>${deaths.name}</b>
+        </div>
+
+        <div class="award">
+            💣 Held bomb longest:
+            <b>${bomb.name}</b>
+        </div>
+
+        <button
+            class="main"
+            onclick="location.reload()"
+        >
+            🔄 BACK TO LOBBY
+        </button>
+
+        </div>
+
+    `;
+
+
+    box.innerHTML =
+        html;
+
+}
+
+
+/* =================================
+   PC CONTROLS
+================================= */
+
+const keys = {};
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            deviceMode !==
+            "pc"
+        ) {
+
+            return;
+
+        }
+
+
+        keys[
+            event.key.toLowerCase()
+        ] = true;
+
+
+        if (
+            event.code ===
+            "Space"
+        ) {
+
+            event.preventDefault();
+
+
+            if (
+                !event.repeat &&
+                gameStarted
+            ) {
+
+                send(
+                    "ability"
+                );
+
+            }
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    event => {
+
+        keys[
+            event.key.toLowerCase()
+        ] = false;
+
+    }
+);
+
+
+setInterval(
+    () => {
+
+        if (
+            !gameStarted ||
+            deviceMode !==
+            "pc"
+        ) {
+
+            return;
+
+        }
+
+
+        let dx = 0;
+
+        let dy = 0;
+
+
+        if (
+            keys.w ||
+            keys.arrowup
+        ) {
+
+            dy--;
+
+        }
+
+
+        if (
+            keys.s ||
+            keys.arrowdown
+        ) {
+
+            dy++;
+
+        }
+
+
+        if (
+            keys.a ||
+            keys.arrowleft
+        ) {
+
+            dx--;
+
+        }
+
+
+        if (
+            keys.d ||
+            keys.arrowright
+        ) {
+
+            dx++;
+
+        }
+
+
+        if (
+            dx !== 0 ||
+            dy !== 0
+        ) {
+
+            send(
+                "move",
+                {
+                    dx,
+                    dy
+                }
+            );
+
+        }
+
+    },
+
+    35
+);
+
+
+/* =================================
+   MOBILE JOYSTICK
+================================= */
+
+const joystick =
+    document.getElementById(
+        "joystick"
+    );
+
+
+const joystickKnob =
+    document.getElementById(
+        "joystickKnob"
+    );
+
+
+let joystickActive =
+    false;
+
+
+let joystickDX = 0;
+
+let joystickDY = 0;
+
+
+function joystickMove(
+    clientX,
+    clientY
+) {
+
+    const rect =
+        joystick.getBoundingClientRect();
+
+
+    const centerX =
+        rect.left +
+        rect.width / 2;
+
+
+    const centerY =
+        rect.top +
+        rect.height / 2;
+
+
+    let dx =
+        clientX -
+        centerX;
+
+
+    let dy =
+        clientY -
+        centerY;
+
+
+    const max =
+        rect.width / 2 -
+        32;
+
+
+    const distance =
+        Math.hypot(
+            dx,
+            dy
+        );
+
+
+    if (
+        distance > max
+    ) {
+
+        dx =
+            dx / distance *
+            max;
+
+        dy =
+            dy / distance *
+            max;
+
+    }
+
+
+    joystickDX =
+        dx / max;
+
+    joystickDY =
+        dy / max;
+
+
+    joystickKnob.style.left =
+        `calc(50% + ${dx}px)`;
+
+
+    joystickKnob.style.top =
+        `calc(50% + ${dy}px)`;
+
+}
+
+
+function resetJoystick() {
+
+    joystickActive =
+        false;
+
+
+    joystickDX = 0;
+
+    joystickDY = 0;
+
+
+    joystickKnob.style.left =
+        "50%";
+
+
+    joystickKnob.style.top =
+        "50%";
+
+}
+
+
+joystick.addEventListener(
+    "pointerdown",
+    event => {
+
+        joystickActive =
+            true;
+
+
+        joystick.setPointerCapture(
+            event.pointerId
+        );
+
+
+        joystickMove(
+            event.clientX,
+            event.clientY
+        );
+
+    }
+);
+
+
+joystick.addEventListener(
+    "pointermove",
+    event => {
+
+        if (
+            !joystickActive
+        ) {
+
+            return;
+
+        }
+
+
+        joystickMove(
+            event.clientX,
+            event.clientY
+        );
+
+    }
+);
+
+
+joystick.addEventListener(
+    "pointerup",
+    resetJoystick
+);
+
+
+joystick.addEventListener(
+    "pointercancel",
+    resetJoystick
+);
+
+
+/* Send mobile movement */
+
+setInterval(
+    () => {
+
+        if (
+            !gameStarted ||
+            deviceMode !==
+            "mobile"
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            Math.abs(
+                joystickDX
+            ) > .08 ||
+
+            Math.abs(
+                joystickDY
+            ) > .08
+        ) {
+
+            send(
+                "move",
+                {
+                    dx:
+                        joystickDX,
+
+                    dy:
+                        joystickDY
+                }
+            );
+
+        }
+
+    },
+
+    35
+);
+
+
+/* =================================
+   MOBILE ABILITY
+================================= */
+
+document
+    .getElementById(
+        "abilityButton"
+    )
+    .addEventListener(
+        "pointerdown",
+        event => {
+
+            event.preventDefault();
+
+
+            if (
+                gameStarted &&
+                !abilityUsed
+            ) {
+
+                send(
+                    "ability"
+                );
+
+            }
+
+        }
+    );
+
+
+</script>
+
+</body>
+
+</html>
